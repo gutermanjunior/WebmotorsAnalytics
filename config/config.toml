@@ -1,0 +1,17 @@
+# Configuração do WebmotorsAnalytics.
+
+[monitor]
+url = "https://www.webmotors.com.br/minha-conta/anuncios?lkid=1101"
+interval_seconds = 60
+element_timeout_seconds = 15
+views_xpath = "//span[strong and normalize-space(substring-after(., strong)) = 'visitas']/strong"
+login_url_fragments = ["/login", "/entrar", "/signin"]
+
+[browser]
+headless = false
+profile_directory = "data/browser_profile"
+
+[storage]
+history_file = "data/historico_visitas.txt"
+log_file = "logs/monitor.log"
+log_level = "INFO"
