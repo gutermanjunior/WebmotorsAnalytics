@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from webmotors_analytics.models import Observation
-from webmotors_analytics.storage import HEADER
+from webmotors_analytics.storage import HEADER, read_observations
 
 LOGGER = logging.getLogger(__name__)
 
@@ -167,7 +167,7 @@ def migrate(source: Path, destination: Path) -> tuple[int, int]:
         raise ValueError("Origem e destino devem ser arquivos diferentes.")
 
     legacy = _read_observations(source, parse_legacy_line)
-    current = _read_observations(destination, parse_current_line)
+    current = read_observations(destination)
 
     merged_by_key = {_observation_key(item): item for item in current}
 

@@ -8,8 +8,10 @@ from pathlib import Path
 from webmotors_analytics.authentication import wait_for_manual_authentication
 from webmotors_analytics.browser import create_driver
 from webmotors_analytics.config import load_config
+from webmotors_analytics.lifecycle import MonitorSession
 from webmotors_analytics.logging_config import configure_logging
 from webmotors_analytics.monitor import run_monitor
+from webmotors_analytics.notifier import Notifier
 from webmotors_analytics.storage import HistoryStore
 
 
@@ -39,7 +41,9 @@ def main() -> int:
         )
 
     driver = None
+    session = None
     try:
+        session = MonitorSession(Notifier(config), config.interval_seconds)
         driver = create_driver(config)
         driver.get(config.url)
 
@@ -47,11 +51,13 @@ def main() -> int:
             logger.error("Autenticação não foi concluída.")
             return 2
 
-        run_monitor(driver, config, history, previous)
+        run_monitor(driver, config, history, previous, session=session)
         return 0
 
     except KeyboardInterrupt:
         logger.info("Encerramento solicitado pelo usuário.")
+        if session is not None:
+            session.manual_shutdown()
         return 0
     except Exception:
         logger.exception("Falha não tratada na aplicação.")

@@ -18,7 +18,18 @@ def configure_logging(path: Path, level: str) -> None:
     root.handlers.clear()
 
     console = logging.StreamHandler()
-    console.setFormatter(formatter)
+    # Confirmações dos canais ficam no log técnico; falhas são visíveis.
+    console.addFilter(
+        lambda record: (
+            not (
+                record.name == "webmotors_analytics.notifier"
+                and record.levelno < logging.WARNING
+            )
+        )
+    )
+    console.setFormatter(
+        logging.Formatter("%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    )
 
     file_handler = RotatingFileHandler(
         path,

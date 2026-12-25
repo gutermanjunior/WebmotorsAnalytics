@@ -15,3 +15,9 @@ profile_directory = "data/browser_profile"
 history_file = "data/historico_visitas.txt"
 log_file = "logs/monitor.log"
 log_level = "INFO"
+
+[notifications]
+telegram_enabled = true
+email_enabled = true
+notify_startup = true
+notify_manual_shutdown = true

@@ -105,3 +105,21 @@ def test_migration_ignores_invalid_legacy_rows(tmp_path):
 
     assert migrate(source, destination) == (1, 0)
     assert HistoryStore(destination).load_last_observation() is not None
+
+
+def test_migration_reads_compact_destination(tmp_path):
+    from datetime import UTC, datetime
+
+    from webmotors_analytics.models import Observation
+
+    source = tmp_path / "legacy.txt"
+    destination = tmp_path / "history.txt"
+    store = HistoryStore(destination)
+    store.initialize()
+    store.append(Observation(datetime(2026, 12, 25, 10, tzinfo=UTC), 44), None)
+    source.write_text(_legacy_line("25/12/2026 09:01:00", 42), encoding="utf-8")
+    assert migrate(source, destination) == (1, 0)
+    from webmotors_analytics.storage import read_observations
+
+    assert {item.views for item in read_observations(destination)} == {42, 44}
+    assert migrate(source, destination) == (0, 1)

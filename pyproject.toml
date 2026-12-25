@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "webmotors-analytics"
-version = "0.1.0"
+version = "0.2.1"
 description = "Monitoramento e análise de anúncios da Webmotors."
 requires-python = ">=3.11"
 dependencies = [
     "selenium>=4.20,<5",
+    "python-dotenv>=1.0,<2",
 ]
 
 [project.optional-dependencies]

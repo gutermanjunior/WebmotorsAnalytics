@@ -23,6 +23,11 @@ class AppConfig:
     log_file: Path
     log_level: str
 
+    telegram_enabled: bool = True
+    email_enabled: bool = True
+    notify_startup: bool = True
+    notify_manual_shutdown: bool = True
+
     @property
     def data_dir(self) -> Path:
         return self.history_file.parent
@@ -41,6 +46,21 @@ def load_config(path: Path) -> AppConfig:
     monitor = raw.get("monitor", {})
     browser = raw.get("browser", {})
     storage = raw.get("storage", {})
+    notifications = raw.get("notifications", {})
+    telegram_enabled = notifications.get("telegram_enabled", True)
+    email_enabled = notifications.get("email_enabled", True)
+    notify_startup = notifications.get("notify_startup", True)
+    notify_manual_shutdown = notifications.get("notify_manual_shutdown", True)
+    if not all(
+        isinstance(value, bool)
+        for value in (
+            telegram_enabled,
+            email_enabled,
+            notify_startup,
+            notify_manual_shutdown,
+        )
+    ):
+        raise ValueError("As opções de notificações devem ser booleanas.")
 
     url = str(monitor.get("url", "")).strip()
     xpath = str(monitor.get("views_xpath", "")).strip()
@@ -83,4 +103,8 @@ def load_config(path: Path) -> AppConfig:
             str(storage.get("log_file", "logs/monitor.log")),
         ),
         log_level=level,
+        telegram_enabled=telegram_enabled,
+        email_enabled=email_enabled,
+        notify_startup=notify_startup,
+        notify_manual_shutdown=notify_manual_shutdown,
     )

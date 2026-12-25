@@ -25,3 +25,6 @@ historico_visitas.txt.bak
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Modelo público sem credenciais
+!.env.example
