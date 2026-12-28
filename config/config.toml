@@ -2,7 +2,7 @@
 
 [monitor]
 url = "https://www.webmotors.com.br/minha-conta/anuncios?lkid=1101"
-interval_seconds = 60
+interval_seconds = 300
 element_timeout_seconds = 15
 views_xpath = "//span[strong and normalize-space(substring-after(., strong)) = 'visitas']/strong"
 login_url_fragments = ["/login", "/entrar", "/signin"]
